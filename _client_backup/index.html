@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-box">
+      <h2>Welcome to Chat</h2>
+      <p>Please enter your Postman JWT Token</p>
+      <input type="text" id="tokenInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+      <button id="connectBtn">Connect <i class="fa-solid fa-arrow-right"></i></button>
+      <div id="authError" class="error-msg"></div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h3>Chats</h3>
+        <button id="newChatBtn" title="Start New Chat"><i class="fa-solid fa-pen-to-square"></i></button>
+      </div>
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search chats...">
+      </div>
+      <div class="chat-list" id="chatList">
+        <!-- Chat items will be injected here -->
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-area" id="mainChatArea">
+      <div class="empty-state" id="emptyState">
+        <i class="fa-regular fa-comments"></i>
+        <p>Select a chat or start a new conversation</p>
+      </div>
+
+      <div class="active-chat hidden" id="activeChat">
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <h4 id="currentChatName">User</h4>
+            <span class="status-indicator"></span>
+          </div>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+          <!-- Messages will be injected here -->
+        </div>
+
+        <div class="message-input-area">
+          <input type="text" id="messageInput" placeholder="Type a message...">
+          <button id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- New Chat Modal -->
+  <div class="modal hidden" id="newChatModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Start New Chat</h3>
+        <button class="close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="receiverIdInput" placeholder="Enter Receiver's ObjectId (e.g. 64b1f...)">
+        <button id="startChatBtn">Start Chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socket.IO Client -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <!-- App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

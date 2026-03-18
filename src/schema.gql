@@ -1,0 +1,39 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AllDataType {
+  companies: [CompanyType!]!
+  users: [UserType!]!
+}
+
+type CompanyType {
+  _id: ID!
+  address: String
+  approvedByAdmin: Boolean
+  bannedAt: String
+  companyEmail: String
+  companyName: String
+  deletedAt: String
+  description: String
+  industry: String
+  numberOfEmployees: String
+}
+
+type Query {
+  """Get all users and companies (ADMIN only)"""
+  getAllData: AllDataType!
+}
+
+type UserType {
+  _id: ID!
+  bannedAt: String
+  deletedAt: String
+  email: String!
+  firstName: String
+  gender: String
+  isConfirmed: Boolean
+  lastName: String
+  mobilePhone: String
+  role: String
+}
